@@ -1,8 +1,17 @@
 # Run the helpers on a new dataset
 
-Paths below are relative to the installed skill folder. Write outputs to the user's project. Inspect each tool's `--help` for supported options. Select the actual filenames and variable names from the input inventory.
+The bundled profile command runs from the project root. In the other examples, script paths start at the installed skill folder. Resolve data paths against the user's project and write outputs there. Inspect each tool's `--help` for supported options. Select the actual filenames and variable names from the input inventory.
 
 Use Python with NumPy and Matplotlib for plots, and PyMuPDF for the PDF check. The NetCDF helpers use xarray with an engine for the specific file format. Install SciPy for classic NetCDF or netCDF4 for NetCDF-4/HDF5 and nonstandard calendar support. CSV inspection uses NumPy and the Python standard library.
+
+## Plot the bundled profile
+
+Run this example from the **project root**, including when the skill folder was copied to a new project. The input travels with the skill. The commands below write and check the figure in the project's `results/profile/` directory.
+
+```sh
+python .agents/skills/physical-ocean-plots/scripts/plot_profile.py .agents/skills/physical-ocean-plots/assets/gsw_profile.csv --single-cast --vertical-col pressure_dbar --vertical-kind sea-pressure --temperature-col conservative_temperature --temperature-kind conservative --salinity-col absolute_salinity --salinity-kind absolute --outdir results/profile
+python .agents/skills/physical-ocean-plots/scripts/check_pdf.py results/profile/profile.pdf
+```
 
 ## Inspect and slice a field
 

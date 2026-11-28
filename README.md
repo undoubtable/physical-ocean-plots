@@ -18,10 +18,10 @@ You can also [download the ZIP](https://github.com/undoubtable/physical-ocean-pl
 
 ### 2. Make a first plot with the sample CSV
 
-Paste this prompt into **Codex chat**. The [sample CSV](examples/profile/gsw_profile.csv) is included in the project.
+Paste this prompt into **Codex chat**. The [sample CSV](.agents/skills/physical-ocean-plots/assets/gsw_profile.csv) and the [quick start](.agents/skills/physical-ocean-plots/SKILL.md#quick-start) travel with the skill when you copy it to another project.
 
 ```text
-$physical-ocean-plots Use examples/profile/gsw_profile.csv to plot Conservative Temperature and Absolute Salinity against sea pressure in two panels. Which sampled pressure has the highest salinity? Save the PDF and PNG to results/profile/.
+$physical-ocean-plots Plot the bundled gsw_profile.csv as two panels showing Conservative Temperature and Absolute Salinity against sea pressure. Which sampled pressure has the highest salinity? Save the PDF and PNG to results/profile/.
 ```
 
 The example has six levels. The saved files are `results/profile/profile.pdf` and `results/profile/profile.png`. The salinity maximum occurs at **125 dbar**. After setup, this example runs offline.

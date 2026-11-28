@@ -5,7 +5,31 @@ description: Adapt physical oceanography plots to new CSV, NetCDF, CTD, Argo, mo
 
 # physical-ocean-plots
 
-Start with the user's scientific question and the files they actually supplied. Work from the installed skill directory when resolving the paths below. The example gallery is optional. The user can describe a task in ordinary language; prepare the mappings, commands and plotting code for them.
+Start with the user's scientific question and the files they supplied. Resolve bundled scripts and assets relative to this file. Resolve user inputs and output directories relative to the user's project.
+
+## Quick start
+
+Open a clone of [physical-ocean-plots](https://github.com/undoubtable/physical-ocean-plots) in Codex, or copy the entire skill folder into `.agents/skills/physical-ocean-plots/` in your own project. From that project's root, install the dependencies in your plotting environment.
+
+```sh
+python -m pip install -r .agents/skills/physical-ocean-plots/requirements.txt
+```
+
+**Try the bundled profile.** Paste this request into Codex chat.
+
+```text
+$physical-ocean-plots Plot the bundled gsw_profile.csv as two panels showing Conservative Temperature and Absolute Salinity against sea pressure. Which sampled pressure has the highest salinity? Save the PDF and PNG to results/profile/.
+```
+
+Use [gsw_profile.csv](assets/gsw_profile.csv) for this request. Its six levels come from the [TEOS-10 GSW worked example](https://www.teos-10.org/pubs/gsw/html/gsw_CT_from_t.html). Verify that the maximum sampled Absolute Salinity is 35.0256 g/kg at 125 dbar. The outputs are `results/profile/profile.pdf` and `results/profile/profile.png`. The [profile command](references/script-usage.md#plot-the-bundled-profile) reproduces them after setup.
+
+**Use your own data.** Attach the files or name their paths. State the scientific question and any region, time or depth constraints. This request combines a station table with a bathymetry grid.
+
+```text
+$physical-ocean-plots Map the stations in data/stations.csv over data/bathymetry.nc. At each station report the nearest grid-cell depth and distance. Choose a distance limit from the local grid spacing, explain it and keep unmatched stations in the table.
+```
+
+Read the supplied columns, units and coordinates before choosing the mappings. Keep figure text and captions in English and prefer Times New Roman for both examples and user data.
 
 ## Inspect the inputs
 
