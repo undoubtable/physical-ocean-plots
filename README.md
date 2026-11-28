@@ -1,6 +1,27 @@
 # Physical Ocean Figures
 
-Reproduce published oceanography figures from their source data. The gallery identifies the paper, the exact panels and the numerical checks for each redraw. Figure labels are in English and use Times New Roman.
+An installable skill for plotting and combining unfamiliar oceanographic datasets. Give it the files and the scientific question. It inspects variables, coordinates, units and sampling, chooses an appropriate plot, and records how observations were selected or matched. Figure text defaults to English and Times New Roman.
+
+## Use the skill
+
+Copy the entire [skill folder](skills/physical-ocean-figures/) to `.agents/skills/` in your Codex project and invoke `$physical-ocean-figures`. In a clone of this repository, the [skill instructions](skills/physical-ocean-figures/SKILL.md) are available directly. Install the helper dependencies from the repository root with the command below. In a project where you copied the folder, use `.agents/skills/physical-ocean-figures/requirements.txt` instead.
+
+```sh
+python -m pip install -r skills/physical-ocean-figures/requirements.txt
+```
+
+> Use $physical-ocean-figures with my station CSV and bathymetry NetCDF. Show where I sampled along the shelf. Read the coordinates from both files, retain unmatched stations and report how far each station is from its matched grid cell.
+
+| If you supply | What the skill adapts |
+| --- | --- |
+| A CTD cast with unfamiliar column names | Maps source columns and units to their physical meanings, shares the vertical axis between tracers and preserves their individual gaps. |
+| A field with time, depth, latitude and longitude | Selects the requested coordinates, then draws a horizontal map or a vertical section. Scales respond to the selected values and the distinction between absolute quantities and anomalies. |
+| A station or track table plus a gridded layer | Attaches nearby grid values within a justified spatial tolerance. Keeps distances, unmatched rows and missing cells so coverage is visible. |
+| Two records of the same variable | Checks observable, spatial domain, averaging interval, units and reference. Aligns exact UTC times and shows both records, their differences and the paired count. |
+
+The [multi-source guide](skills/physical-ocean-figures/references/combining-sources.md) explains when comparisons need additional metadata. The [command examples](skills/physical-ocean-figures/references/script-usage.md) give runnable patterns for these helpers. For published figures, use the [journal guide](skills/physical-ocean-figures/references/journals.md) and the reproductions below.
+
+For a real-data check, we gave the skill the [position of Argo float 5900446, cycle 1](examples/water-mass/) and the [1970–2018 mixed-layer climatology](examples/nature-mixed-layer/). The closest grid center was 18.84 km from the float. It gave seasonal mixed-layer depths of 29.95 m in local summer and 73.22 m in local winter. The float supplied the location. Both depths came from the climatology. The [workflow tests](tests/test_adaptive_workflows.py) reproduce the matchup offline.
 
 ## Figure gallery
 
@@ -65,14 +86,6 @@ The largest anomaly in these 48 NOAA Oceanic Niño Index values was **+2.6 °C**
 ![Paired profiles of Conservative Temperature and Absolute Salinity against sea pressure, with six sample markers on each.](examples/profile/profile.png)
 
 In the six-level TEOS-10 worked example, the highest sampled Absolute Salinity occurs at **125 dbar**. Both panels use the same downward-increasing pressure axis. The same script accepts a single QC-screened CTD cast in CSV format. [Sample CSV](examples/profile/gsw_profile.csv) · [Run it on your cast](examples/profile/) · [PDF](examples/profile/profile.pdf)
-
-## Use the skill
-
-In an agent that supports the Agent Skills format, install the **entire** [physical-ocean-figures skill folder](skills/physical-ocean-figures/). In Codex, copy that folder into your project's `.agents/skills/` directory, then invoke `$physical-ocean-figures`. Inside this repository you can also ask the agent to follow [SKILL.md](skills/physical-ocean-figures/SKILL.md) directly.
-
-> Use $physical-ocean-figures to plot my CTD cast. Use the metadata to label salinity and temperature, retain sampling gaps, and deliver the two profiles as a 140 mm PDF with embedded Times New Roman and an English caption.
-
-Use the [domain guide](skills/physical-ocean-figures/references/ocean-conventions.md) for velocity maps, depth sections, temperature–salinity diagrams, Hovmöller diagrams and ocean time series. The [journal guide](skills/physical-ocean-figures/references/journals.md) links specific editorial rules and published figures from *Nature*, *Journal of Physical Oceanography*, *JGR: Oceans* and *Ocean Science*, and credits the existing plotting skills consulted.
 
 ## Reproduce or adapt a figure
 
