@@ -6,6 +6,12 @@ Reproduce published oceanography figures from their source data. The gallery ide
 
 ### Figures from research papers
 
+#### How deep is the winter mixed layer?
+
+![Two maps show summer and winter mixed-layer depths estimated from hydrographic profiles, with a separate depth scale for each season.](examples/nature-mixed-layer/mixed-layer.png)
+
+**Sallée et al., Nature (2021), Fig. 2e–f.** The maps use the original monthly fits to hydrographic profiles collected in 1970–2018. At 55.1°N, 40°W, the depth increases from **46.92 m in summer to 196.41 m in winter**. The summer color scale ends at 100 m and the winter scale at 400 m. [Published figure](https://www.nature.com/articles/s41586-021-03303-x/figures/2) · [Seasonal fields, code and checks](examples/nature-mixed-layer/) · [Figure PDF](examples/nature-mixed-layer/mixed-layer.pdf)
+
 #### What drove global sea-level rise from 1900 to 2018?
 
 ![Four panels show global mean sea-level change, contributions from thermal expansion and changing ocean mass, and the corresponding 30-year rates with uncertainty bands.](examples/nature-sea-level/figure1.png)
@@ -70,10 +76,11 @@ Use the [domain guide](skills/physical-ocean-figures/references/ocean-convention
 
 ## Reproduce or adapt a figure
 
-Use a Python environment with NumPy, Matplotlib and PyMuPDF. Run these commands from the repository root. The ocean plotting tutorials and the Tierney figures include their inputs for offline use. The Frederikse example downloads and verifies the authors' plotting coordinates on first setup; subsequent runs use a local cache.
+Use a Python environment with NumPy, Matplotlib and PyMuPDF. Run these commands from the repository root. The ocean plotting tutorials and the Tierney and Sallée figures include their inputs for offline use. For the Frederikse figure, the first run retrieves and verifies the authors' plotting coordinates. Later runs can read the local cache.
 
 ```sh
 python -m pip install -r requirements.txt
+python examples/nature-mixed-layer/plot_mixed_layer.py --strict-font
 python examples/nature-sea-level/plot_figure1.py --fetch --strict-font
 python examples/nature-glacial-temperature/plot_temperature.py --strict-font
 python examples/nature-glacial-sst/plot_proxy_map.py --strict-font
