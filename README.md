@@ -1,14 +1,40 @@
 # Physical Ocean Figures
 
-A plotting skill for physical oceanographers working with CTD casts, ocean model output and climate indices. It carries data definitions through to the axes and caption, uses English figure text and prefers Times New Roman. The three examples below include the input data or generating equations, plotting code, a PNG preview and a PDF with embedded fonts.
+Create physical oceanography figures with English labels and Times New Roman. Every example includes a finished figure, the code that draws it, and either the source data or the equations that generate them.
 
-![An idealized survey track over a seamount and the temperature section along the same track](examples/transect/transect.png)
+## Figure gallery
 
-| Example | What to look for | Figure |
-| --- | --- | --- |
-| [Idealized Pacific transect](examples/transect/) | Thirteen hypothetical stations connect the map to the section. The gray seabed and the map isobaths come from the same analytical topography. | [PDF](examples/transect/transect.pdf) |
-| [NOAA Oceanic Niño Index](examples/enso/) | A real 48-season record shows the 2015–16 warm peak. Dates represent the middle month of overlapping three-month SST anomalies. | [PDF](examples/enso/oni.pdf) |
-| [TEOS-10 hydrographic profile](examples/profile/) | Six numerical example levels show Conservative Temperature and Absolute Salinity against sea pressure. The CSV command also accepts your own preselected cast. | [PDF](examples/profile/profile.pdf) |
+[Eddy currents](#how-does-the-sea-surface-tilt-drive-the-flow) · [Argo temperature–salinity diagram](#where-is-the-salinity-minimum-in-this-argo-cast) · [Hydrographic section](#how-does-the-thermocline-change-along-the-transect) · [El Niño time series](#when-did-the-equatorial-pacific-warming-peak) · [Vertical profiles](#at-which-pressure-is-this-profile-saltiest)
+
+### How does the sea surface tilt drive the flow?
+
+![An idealized Northern Hemisphere eddy pair. Arrows circulate clockwise around elevated sea level in the west and counterclockwise around depressed sea level in the east.](examples/currents/currents.png)
+
+The idealized height field produces a **southward current of about 0.45 m/s** between the two eddies. A reference arrow gives the velocity scale, while color and contours show sea surface height anomaly in centimeters. [Equations and prompt](examples/currents/) · [Plotting code](examples/currents/plot_currents.py) · [PDF](examples/currents/currents.pdf)
+
+### Where is the salinity minimum in this Argo cast?
+
+![Temperature–salinity diagram for South Pacific Argo float 5900446; sample colors indicate sea pressure.](examples/water-mass/argo-ts.png)
+
+The 56 quality-controlled samples in this South Pacific cast place the lowest sampled Practical Salinity at **1,026 dbar**. The diagram uses the float's adjusted in situ temperature and Practical Salinity, with pressure encoded by color. [Argo data extract](examples/water-mass/argo_5900446_001.csv) · [Plotting code](examples/water-mass/plot_argo_ts.py) · [Source and caption](examples/water-mass/) · [PDF](examples/water-mass/argo-ts.pdf)
+
+### How does the thermocline change along the transect?
+
+![Locator map with thirteen stations above a temperature section showing the 12 °C isotherm and seafloor.](examples/transect/transect.png)
+
+Thirteen hypothetical stations connect the map to the section along 32.5°N. The white 12 °C isotherm deepens toward B. A single analytical seamount supplies both the map contours and the gray seabed in the section. [Plotting code](examples/transect/plot_transect.py) · [Caption and reproduction](examples/transect/) · [PDF](examples/transect/transect.pdf)
+
+### When did the equatorial Pacific warming peak?
+
+![Oceanic Niño Index from 2014 to 2017, with a marked positive peak and negative anomalies in later seasons.](examples/enso/oni.png)
+
+The largest anomaly in these 48 NOAA Oceanic Niño Index values was **+2.6 °C**, averaged over November 2015 through January 2016. The horizontal axis places each overlapping three-month season at its central month. [NOAA data extract](examples/enso/oni_ersstv6_2014_2017.csv) · [Plotting code](examples/enso/plot_oni.py) · [PDF](examples/enso/oni.pdf)
+
+### At which pressure is this profile saltiest?
+
+![Paired profiles of Conservative Temperature and Absolute Salinity against sea pressure, with six sample markers on each.](examples/profile/profile.png)
+
+In the six-level TEOS-10 worked example, the highest sampled Absolute Salinity occurs at **125 dbar**. Both panels use the same downward-increasing pressure axis. The same script accepts a single QC-screened CTD cast in CSV format. [Sample CSV](examples/profile/gsw_profile.csv) · [Run it on your cast](examples/profile/) · [PDF](examples/profile/profile.pdf)
 
 ## Use the skill
 
@@ -24,6 +50,8 @@ Use a Python environment with NumPy, Matplotlib and PyMuPDF. Run these commands 
 
 ```sh
 python -m pip install -r requirements.txt
+python examples/currents/plot_currents.py --strict-font
+python examples/water-mass/plot_argo_ts.py --strict-font
 python examples/transect/plot_transect.py --strict-font
 python examples/enso/plot_oni.py --strict-font
 python skills/physical-ocean-figures/scripts/check_pdf.py examples/transect/transect.pdf --width-mm 140
