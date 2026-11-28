@@ -13,7 +13,7 @@ import xarray as xr
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "skills" / "physical-ocean-figures" / "scripts"
+SCRIPTS = ROOT / ".agents" / "skills" / "physical-ocean-plots" / "scripts"
 
 
 class AdaptiveWorkflows(unittest.TestCase):

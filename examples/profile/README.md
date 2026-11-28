@@ -9,5 +9,5 @@ The CSV preserves the example's sea pressures (dbar), Absolute Salinities (g kgâ
 From the repository root, run the following command to rebuild the [vector PDF](profile.pdf) and PNG at the same size. The supplied figures use Times New Roman. Add `--strict-font` to require it on your machine.
 
 ```sh
-python skills/physical-ocean-figures/scripts/plot_profile.py examples/profile/gsw_profile.csv --single-cast --vertical-col pressure_dbar --vertical-kind sea-pressure --temperature-col conservative_temperature --temperature-kind conservative --salinity-col absolute_salinity --salinity-kind absolute --outdir examples/profile
+python .agents/skills/physical-ocean-plots/scripts/plot_profile.py examples/profile/gsw_profile.csv --single-cast --vertical-col pressure_dbar --vertical-kind sea-pressure --temperature-col conservative_temperature --temperature-kind conservative --salinity-col absolute_salinity --salinity-kind absolute --outdir examples/profile
 ```

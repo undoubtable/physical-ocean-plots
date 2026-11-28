@@ -26,5 +26,5 @@ Run from the repository root. The program checks the eight counts against the pu
 
 ```sh
 python examples/nature-glacial-sst/plot_proxy_map.py
-python skills/physical-ocean-figures/scripts/check_pdf.py examples/nature-glacial-sst/proxy-locations.pdf --width-mm 153
+python .agents/skills/physical-ocean-plots/scripts/check_pdf.py examples/nature-glacial-sst/proxy-locations.pdf --width-mm 153
 ```

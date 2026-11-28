@@ -11,7 +11,7 @@ from matplotlib.ticker import FuncFormatter
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "skills" / "physical-ocean-figures" / "scripts"))
+sys.path.insert(0, str(REPO / ".agents" / "skills" / "physical-ocean-plots" / "scripts"))
 from ocean_style import configure_style
 
 

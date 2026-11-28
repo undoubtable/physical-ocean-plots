@@ -26,7 +26,7 @@ Run from the repository root. The script checks the coordinate axes, valid-cell 
 
 ```sh
 python examples/nature-glacial-temperature/plot_temperature.py --strict-font
-python skills/physical-ocean-figures/scripts/check_pdf.py examples/nature-glacial-temperature/figure2a.pdf --width-mm 140
+python .agents/skills/physical-ocean-plots/scripts/check_pdf.py examples/nature-glacial-temperature/figure2a.pdf --width-mm 140
 ```
 
 For an independent rebuild of the bundled extract, download the pinned source file, install SciPy and pass its local path. Before extraction the script verifies the input against SHA-256 `b4d23c3299a69d5f8d2fe6228d46553faada6a87c5041d818f9a7e3059657aa9`. Routine offline plotting requires NumPy and Matplotlib.

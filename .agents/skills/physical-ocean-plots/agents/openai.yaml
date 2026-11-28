@@ -1,0 +1,4 @@
+interface:
+  display_name: "physical-ocean-plots"
+  short_description: "Inspect, match and plot new physical oceanography datasets"
+  default_prompt: "Use $physical-ocean-plots to inspect my datasets, choose a plot for my question and document any cross-source matches."

@@ -20,7 +20,7 @@ Run these commands from the repository root.
 
 ```sh
 python examples/nature-mixed-layer/plot_mixed_layer.py --strict-font
-python skills/physical-ocean-figures/scripts/check_pdf.py examples/nature-mixed-layer/mixed-layer.pdf --width-mm 140
+python .agents/skills/physical-ocean-plots/scripts/check_pdf.py examples/nature-mixed-layer/mixed-layer.pdf --width-mm 140
 ```
 
 The [plotting script](plot_mixed_layer.py) produces the [PDF](mixed-layer.pdf) and [PNG](mixed-layer.png) offline using [seasonal_mld.npz](seasonal_mld.npz) and the repository's [Natural Earth 1:110m land polygons](../nature-glacial-sst/ne_110m_land.geojson). Styling choices include a cylindrical longitude–latitude grid, a sequential palette and Times New Roman. To regenerate the compact data from the original MATLAB file, install SciPy and run the following command.

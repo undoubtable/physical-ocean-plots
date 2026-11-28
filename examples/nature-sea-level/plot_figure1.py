@@ -19,7 +19,7 @@ from matplotlib.patches import Patch
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "skills" / "physical-ocean-figures" / "scripts"))
+sys.path.insert(0, str(HERE.parents[1] / ".agents" / "skills" / "physical-ocean-plots" / "scripts"))
 from ocean_style import configure_style
 
 COMMIT = "eb3155da7255cd7e17cd574464e730b6ba16cb7d"

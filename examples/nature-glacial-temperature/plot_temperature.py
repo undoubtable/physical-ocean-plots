@@ -12,7 +12,7 @@ from matplotlib.colors import BoundaryNorm, LinearSegmentedColormap
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "skills" / "physical-ocean-figures" / "scripts"))
+sys.path.insert(0, str(HERE.parents[1] / ".agents" / "skills" / "physical-ocean-plots" / "scripts"))
 from ocean_style import configure_style
 
 RAW_SHA256 = "b4d23c3299a69d5f8d2fe6228d46553faada6a87c5041d818f9a7e3059657aa9"

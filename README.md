@@ -1,16 +1,44 @@
-# Physical Ocean Figures
+# physical-ocean-plots
 
 An installable skill for plotting and combining unfamiliar oceanographic datasets. Give it the files and the scientific question. It inspects variables, coordinates, units and sampling, chooses an appropriate plot, and records how observations were selected or matched. Figure text defaults to English and Times New Roman.
 
 ## Use the skill
 
-Copy the entire [skill folder](skills/physical-ocean-figures/) to `.agents/skills/` in your Codex project and invoke `$physical-ocean-figures`. In a clone of this repository, the [skill instructions](skills/physical-ocean-figures/SKILL.md) are available directly. Install the helper dependencies from the repository root with the command below. In a project where you copied the folder, use `.agents/skills/physical-ocean-figures/requirements.txt` instead.
+### 1. Open the example project
+
+Clone the repository and install the Python dependencies in the environment you will use for plotting.
 
 ```sh
-python -m pip install -r skills/physical-ocean-figures/requirements.txt
+git clone https://github.com/undoubtable/physical-ocean-plots.git
+cd physical-ocean-plots
+python -m pip install -r requirements.txt
 ```
 
-> Use $physical-ocean-figures with my station CSV and bathymetry NetCDF. Show where I sampled along the shelf. Read the coordinates from both files, retain unmatched stations and report how far each station is from its matched grid cell.
+You can also [download the ZIP](https://github.com/undoubtable/physical-ocean-plots/archive/refs/heads/main.zip), extract it, and run the pip command from the extracted folder. Open the folder containing `requirements.txt` in Codex. It already includes the [installed project skill](.agents/skills/physical-ocean-plots/).
+
+### 2. Make a first plot with the sample CSV
+
+Paste this prompt into **Codex chat**. The [sample CSV](examples/profile/gsw_profile.csv) is included in the project.
+
+```text
+$physical-ocean-plots Use examples/profile/gsw_profile.csv to plot Conservative Temperature and Absolute Salinity against sea pressure in two panels. Which sampled pressure has the highest salinity? Save the PDF and PNG to results/profile/.
+```
+
+The example has six levels. The saved files are `results/profile/profile.pdf` and `results/profile/profile.png`. The salinity maximum occurs at **125 dbar**. After setup, this example runs offline.
+
+### 3. Use it in your own project
+
+Copy the entire [`physical-ocean-plots` skill folder](.agents/skills/physical-ocean-plots/) into `.agents/skills/` in your project. The installed file should be at `.agents/skills/physical-ocean-plots/SKILL.md`. Open that project in Codex. From its root, install the dependencies in your plotting environment.
+
+```sh
+python -m pip install -r .agents/skills/physical-ocean-plots/requirements.txt
+```
+
+Attach the files or name their paths in your project. Tell Codex the scientific question and, where relevant, the region, date range or depth. Include a data dictionary if your column names or units are specific to your cruise. For example, with a station table and a bathymetry grid you could ask the following.
+
+```text
+$physical-ocean-plots Use data/stations.csv and data/bathymetry.nc to show where we sampled on the shelf. Map the stations over bathymetry and label water depth in metres. Return a table with the nearest grid-cell depth and distance for each station. Choose a distance limit from the grid spacing, explain it, and keep unmatched stations in the table.
+```
 
 | If you supply | What the skill adapts |
 | --- | --- |
@@ -19,7 +47,7 @@ python -m pip install -r skills/physical-ocean-figures/requirements.txt
 | A station or track table plus a gridded layer | Attaches nearby grid values within a justified spatial tolerance. Keeps distances, unmatched rows and missing cells so coverage is visible. |
 | Two records of the same variable | Checks observable, spatial domain, averaging interval, units and reference. Aligns exact UTC times and shows both records, their differences and the paired count. |
 
-The [multi-source guide](skills/physical-ocean-figures/references/combining-sources.md) explains when comparisons need additional metadata. The [command examples](skills/physical-ocean-figures/references/script-usage.md) give runnable patterns for these helpers. For published figures, use the [journal guide](skills/physical-ocean-figures/references/journals.md) and the reproductions below.
+The [multi-source guide](.agents/skills/physical-ocean-plots/references/combining-sources.md) explains when comparisons need additional metadata. The [command examples](.agents/skills/physical-ocean-plots/references/script-usage.md) give runnable patterns for these helpers. For published figures, use the [journal guide](.agents/skills/physical-ocean-plots/references/journals.md) and the reproductions below.
 
 For a real-data check, we gave the skill the [position of Argo float 5900446, cycle 1](examples/water-mass/) and the [1970–2018 mixed-layer climatology](examples/nature-mixed-layer/). The closest grid center was 18.84 km from the float. It gave seasonal mixed-layer depths of 29.95 m in local summer and 73.22 m in local winter. The float supplied the location. Both depths came from the climatology. The [workflow tests](tests/test_adaptive_workflows.py) reproduce the matchup offline.
 
@@ -101,11 +129,11 @@ python examples/currents/plot_currents.py --strict-font
 python examples/water-mass/plot_argo_ts.py --strict-font
 python examples/transect/plot_transect.py --strict-font
 python examples/enso/plot_oni.py --strict-font
-python skills/physical-ocean-figures/scripts/check_pdf.py examples/transect/transect.pdf --width-mm 140
+python .agents/skills/physical-ocean-plots/scripts/check_pdf.py examples/transect/transect.pdf --width-mm 140
 ```
 
 To use a new CSV, follow the [worked profile command](examples/profile/README.md). Choose the input columns and declare the temperature, salinity and vertical-coordinate types. The script expects a single QC-screened cast in acquisition order. It draws breaks at missing samples and preserves independent temperature and salinity coverage.
 
-For other data layouts, use the skill to write a plot against the actual input. Start Python figures with `configure_style()` from [ocean_style.py](skills/physical-ocean-figures/scripts/ocean_style.py). The function returns the selected installed font family. If Times New Roman is unavailable, ordinary rendering warns and tries Liberation Serif and then STIXGeneral. Strict mode requires the preferred font. For *Nature* final artwork, `configure_style(journal="nature", strict_font=True)` selects Arial or Helvetica. Install fonts separately on the rendering machine.
+For other data layouts, use the skill to write a plot against the actual input. Start Python figures with `configure_style()` from [ocean_style.py](.agents/skills/physical-ocean-plots/scripts/ocean_style.py). The function returns the selected installed font family. If Times New Roman is unavailable, ordinary rendering warns and tries Liberation Serif and then STIXGeneral. Strict mode requires the preferred font. For *Nature* final artwork, `configure_style(journal="nature", strict_font=True)` selects Arial or Helvetica. Install fonts separately on the rendering machine.
 
-The [PDF checker](skills/physical-ocean-figures/scripts/check_pdf.py) reports embedded font names and page dimensions. It flags absent text, unexpected fonts and selectable CJK characters. Use `--font Arial` or repeat `--font` for other explicitly allowed families. Review the rendered page for overlaps, mathematical glyphs, clipped colorbars and text inside raster layers.
+The [PDF checker](.agents/skills/physical-ocean-plots/scripts/check_pdf.py) reports embedded font names and page dimensions. It flags absent text, unexpected fonts and selectable CJK characters. Use `--font Arial` or repeat `--font` for other explicitly allowed families. Review the rendered page for overlaps, mathematical glyphs, clipped colorbars and text inside raster layers.

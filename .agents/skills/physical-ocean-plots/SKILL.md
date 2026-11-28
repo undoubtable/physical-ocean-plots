@@ -1,9 +1,9 @@
 ---
-name: physical-ocean-figures
+name: physical-ocean-plots
 description: Adapt physical oceanography plots to new CSV, NetCDF, CTD, Argo, mooring, satellite and model data. Inspect unfamiliar inputs, select a view from their coordinates, align compatible sources and verify the figure. Use for maps, profiles, sections, time series, water-mass diagrams, observation–model comparisons or reproductions of published figures. Default to English labels and Times New Roman.
 ---
 
-# Physical Ocean Figures
+# physical-ocean-plots
 
 Start with the user's scientific question and the files they actually supplied. Work from the installed skill directory when resolving the paths below. The example gallery is optional. The user can describe a task in ordinary language; prepare the mappings, commands and plotting code for them.
 

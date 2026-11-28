@@ -13,7 +13,7 @@ from matplotlib.colors import LinearSegmentedColormap
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "skills" / "physical-ocean-figures" / "scripts"))
+sys.path.insert(0, str(HERE.parents[1] / ".agents" / "skills" / "physical-ocean-plots" / "scripts"))
 from ocean_style import configure_style
 
 

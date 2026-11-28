@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = HERE.parents[1] / "skills" / "physical-ocean-figures" / "scripts"
+SCRIPTS = HERE.parents[1] / ".agents" / "skills" / "physical-ocean-plots" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from ocean_style import configure_style
 

@@ -1,1 +1,1 @@
--r skills/physical-ocean-figures/requirements.txt
+-r .agents/skills/physical-ocean-plots/requirements.txt
